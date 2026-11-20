@@ -4,8 +4,9 @@ Fork of [cjber/skillup-forever](https://github.com/cjber/skillup-forever) (GPL-3
 
 ## Current state
 
-No local fixes. `main` is upstream tag `v1.9.5` plus this file (synced 2026-11-13), and the game runs the plain CurseForge v1.9.5 release, with auto-update on.
+Local fix installed on top of v1.14.9 (2026-11-20). Branch `local-fixes` = tag `v1.14.9` + one commit: `UI/Shopping.lua` takes the tracker line template name from `ForeverCore.TrackerLine.template`. Since 1.14.9 bundles ForeverCore, the bare `ForeverTrackerInteractiveLineTemplate` doesn't exist, CreateFrame fails on the first vendor/trainer line, and the SkillUp tracker section disappears. Still unfixed on `upstream/main` as of 2026-11-20 (not reported upstream yet).
 
+Only that one line was patched in the game folder (marked `-- [local fix]`), because 1.14.9+ packages wrap every file and embed `Libs/ForeverCore`, which `deploy-skillup.ps1` doesn't do. Don't use that script for 1.14.9+ until it's updated. Backup of the original: `%TEMP%\forever-backup\SkillUpForever-v1.14.9-Shopping.lua`. CurseForge auto-update will overwrite the patch. That's fine once upstream fixes it.
 ## If a fix is needed again
 
 1. `git fetch upstream --tags`, then branch from the latest release tag (e.g. `git switch -c local-fixes vX.Y.Z`), so the installed build matches a release, not unreleased `main`.
